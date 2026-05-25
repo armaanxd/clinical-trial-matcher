@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: clinical-trial-matcher
+    env: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/backend/data/clinical_trials.db
+      - key: CORS_ORIGINS
+        value: "*"
+    disk:
+      name: clinical-trial-data
+      mountPath: /app/backend/data
+      sizeGB: 1

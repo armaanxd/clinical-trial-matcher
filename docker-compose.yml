@@ -1,0 +1,14 @@
+services:
+  clinical-trial-matcher:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/backend/data/clinical_trials.db
+      CORS_ORIGINS: http://127.0.0.1:8000,http://localhost:8000
+      PORT: 8000
+    volumes:
+      - clinical_trial_data:/app/backend/data
+
+volumes:
+  clinical_trial_data:
